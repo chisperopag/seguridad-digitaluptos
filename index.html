@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Seguridad Digital El Chispero | UPTOS Clodosbaldo Russián</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+:root{
+    --azul-primario:#5b84b1;
+    --azul-hover:#3e6d9c;
+    --azul-claro:#eef5fb;
+    --gris-fondo:#f5f7fa;
+    --gris-texto:#222;
+    --gris-secundario:#5f6368;
+    --blanco:#ffffff;
+    --rojo:#d9534f;
+    --verde:#28a745;
+    --sombra:0 8px 22px rgba(0,0,0,0.08);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Roboto',sans-serif;
+}
+
+body{
+    background:var(--gris-fondo);
+    color:var(--gris-texto);
+    line-height:1.8;
+    overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+nav{
+    background:var(--blanco);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:16px 6%;
+    position:sticky;
+    top:0;
+    z-index:3000;
+    border-bottom:1px solid #ddd;
+    box-shadow:0 2px 10px rgba(0,0,0,0.05);
+}
+
+.logo-area{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.logo-institucion{
+    height:55px;
+    width:auto;
+}
+
+.logo-text h1{
+    font-size:1.3rem;
+    color:#111;
+    font-weight:900;
+}
+
+.logo-text p{
+    font-size:0.75rem;
+    color:#666;
+    letter-spacing:2px;
+}
+
+.nav-links{
+    display:flex;
+    gap:28px;
+    list-style:none;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#222;
+    font-weight:700;
+    transition:0.3s;
+    font-size:0.95rem;
+}
+
+.nav-links a:hover{
+    color:var(--azul-hover);
+}
+
+.menu-btn{
+    display:none;
+    font-size:1.7rem;
+    cursor:pointer;
+}
+
+/* CARRUSEL */
+
+.carousel{
+    position:relative;
+    height:380px;
+    overflow:hidden;
+}
+
+.slide{
+    position:absolute;
+    width:100%;
+    height:100%;
+    opacity:0;
+    transition:opacity 1s ease-in-out;
+    background-size:cover;
+    background-position:center;
+}
+
+.slide.active{
+    opacity:1;
+}
+
+.slide-overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(rgba(255,255,255,0.68),rgba(255,255,255,0.82));
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:25px;
+}
+
+.slide-text h1{
+    font-size:clamp(2rem,4vw,3.5rem);
+    color:#111;
+    margin-bottom:18px;
+    font-weight:900;
+}
+
+.slide-text p{
+    font-size:1.15rem;
+    max-width:850px;
+    margin:auto;
+    color:#333;
+}
+
+/* SECCIONES */
+
+section{
+    padding:70px 8%;
+}
+
+.seccion-dinamica{
+    display:none;
+    animation:fade .5s ease;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.container{
+    max-width:1150px;
+    margin:auto;
+}
+
+.section-title{
+    text-align:center;
+    font-size:2.6rem;
+    margin-bottom:55px;
+    font-weight:900;
+    color:#111;
+    position:relative;
+}
+
+.section-title::after{
+    content:'';
+    width:80px;
+    height:4px;
+    background:var(--azul-primario);
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    bottom:-15px;
+    border-radius:20px;
+}
+
+/* INTRO ESTILO PAGINA */
+
+.intro-page{
+    max-width:1050px;
+    margin:auto;
+}
+
+.intro-page h2{
+    font-size:2.7rem;
+    margin-bottom:25px;
+    font-weight:900;
+    color:#111;
+}
+
+.intro-page h3{
+    font-size:2rem;
+    margin-top:55px;
+    margin-bottom:18px;
+    color:var(--azul-hover);
+}
+
+.intro-page p{
+    font-size:1.14rem;
+    margin-bottom:24px;
+    color:#333;
+    text-align:justify;
+}
+
+.intro-page img{
+    width:100%;
+    max-width:850px;
+    display:block;
+    margin:40px auto;
+    border-radius:22px;
+    box-shadow:var(--sombra);
+}
+
+.destacado{
+    background:white;
+    border-left:6px solid var(--azul-primario);
+    padding:28px;
+    border-radius:18px;
+    margin:40px 0;
+    box-shadow:var(--sombra);
+}
+
+.destacado h4{
+    font-size:1.5rem;
+    margin-bottom:12px;
+}
+
+.lista{
+    padding-left:25px;
+    margin-bottom:25px;
+}
+
+.lista li{
+    margin-bottom:12px;
+    font-size:1.08rem;
+}
+
+/* COMUNIDAD */
+
+.history-box{
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:35px;
+}
+
+.history-text p{
+    font-size:1.08rem;
+    margin-bottom:20px;
+    text-align:justify;
+}
+
+.limits-list{
+    list-style:none;
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:var(--sombra);
+    margin-top:25px;
+}
+
+.limits-list li{
+    margin-bottom:12px;
+}
+
+.map-container{
+    overflow:hidden;
+    border-radius:22px;
+    box-shadow:var(--sombra);
+}
+
+/* FRAUDES */
+
+.fraud-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:25px;
+}
+
+.fraud-card{
+    background:white;
+    padding:30px;
+    border-radius:22px;
+    box-shadow:var(--sombra);
+    transition:0.3s;
+}
+
+.fraud-card:hover{
+    transform:translateY(-8px);
+}
+
+.fraud-card h4{
+    color:var(--azul-hover);
+    margin-bottom:16px;
+    font-size:1.25rem;
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.fraud-card p{
+    font-size:1.04rem;
+}
+
+/* TESTIMONIOS */
+
+.testimonios-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:25px;
+}
+
+.test-card{
+    background:white;
+    padding:35px;
+    border-radius:22px;
+    position:relative;
+    box-shadow:var(--sombra);
+}
+
+.test-card img{
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    object-fit:cover;
+    margin-bottom:20px;
+}
+
+.quote-icon{
+    position:absolute;
+    top:20px;
+    right:20px;
+    color:#d8e3ff;
+    font-size:2rem;
+}
+
+.test-card p{
+    font-size:1.05rem;
+}
+
+/* FOOTER */
+
+footer{
+    background:#edf3f9;
+    color:#222;
+    padding:70px 8% 30px;
+    position:relative;
+    overflow:hidden;
+}
+
+.footer-logo-difuminado{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:430px;
+    opacity:0.06;
+    filter:grayscale(100%);
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    position:relative;
+    z-index:2;
+}
+
+.footer-grid h3{
+    font-size:1.8rem;
+    margin-bottom:18px;
+}
+
+.team-list{
+    list-style:none;
+    margin-top:20px;
+}
+
+.team-list li{
+    margin-bottom:12px;
+}
+
+.btn-ws{
+    background:var(--verde);
+    color:white;
+    text-decoration:none;
+    padding:16px 30px;
+    border-radius:50px;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    margin-top:20px;
+    font-weight:700;
+    transition:0.3s;
+    box-shadow:var(--sombra);
+}
+
+.btn-ws:hover{
+    transform:scale(1.05);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+    .menu-btn{
+        display:block;
+    }
+
+    .nav-links{
+        display:none;
+        flex-direction:column;
+        position:absolute;
+        top:100%;
+        left:0;
+        width:100%;
+        background:white;
+        padding:20px;
+        text-align:center;
+        border-top:1px solid #ddd;
+    }
+
+    .nav-links.active{
+        display:flex;
+    }
+
+    .carousel{
+        height:260px;
+    }
+
+    .slide-text h1{
+        font-size:2rem;
+    }
+
+    .slide-text p{
+        font-size:1rem;
+    }
+
+    section{
+        padding:55px 5%;
+    }
+
+    .intro-page h2{
+        font-size:2rem;
+    }
+
+    .intro-page h3{
+        font-size:1.5rem;
+    }
+
+    .intro-page p{
+        font-size:1rem;
+    }
+
+    .history-box,
+    .footer-grid{
+        grid-template-columns:1fr;
+    }
+
+    .footer-grid{
+        text-align:center;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+
+<nav>
+
+<div class="logo-area">
+
+<img src="img/logo-uptos.gif" class="logo-institucion">
+
+<div class="logo-text">
+<h1>EL CHISPERO</h1>
+<p>SEGURIDAD DIGITAL</p>
+</div>
+
+</div>
+
+<i class="fas fa-bars menu-btn" onclick="toggleMenu()"></i>
+
+<ul class="nav-links" id="navLinks">
+
+<li><a href="javascript:void(0)" onclick="mostrarSeccion('inicio_contenido')">Inicio</a></li>
+
+<li><a href="javascript:void(0)" onclick="mostrarSeccion('historia')">Comunidad</a></li>
+
+<li><a href="javascript:void(0)" onclick="mostrarSeccion('fraudes')">Fraudes</a></li>
+
+<li><a href="javascript:void(0)" onclick="mostrarSeccion('testimonios')">Testimonios</a></li>
+
+</ul>
+
+</nav>
+
+<!-- CARRUSEL -->
+
+<header class="carousel">
+
+<div class="slide active"
+style="background-image:url('https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200')">
+
+<div class="slide-overlay">
+
+<div class="slide-text">
+
+<h1>Protegiendo a comunidades</h1>
+
+<p>
+Proyecto de una página web informativa para la prevención de fraudes virtuales en la comunidad 
+El Chispero
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="slide"
+style="background-image:url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200')">
+
+<div class="slide-overlay">
+
+<div class="slide-text">
+
+<h1>UPTOS "Clodosbaldo Russián"</h1>
+
+<p>
+Estudiantes de informática al servicio para la seguridad de nuestras comunidades
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</header>
+
+<!-- INICIO -->
+
+<section id="inicio_contenido" class="seccion-dinamica">
+
+    <div class="container">
+
+        <h2 class="section-title">Seguridad digital para todos</h2>
+
+        <div style="max-width: 1000px; margin: auto;">
+
+            <p style="font-size:1.15rem; text-align:justify; margin-bottom:25px;">
+                En la actualidad, nuestra vida transcurre entre clics, redes sociales y transacciones digitales. La tecnología nos abre puertas infinitas, 
+                pero también nos expone a riesgos que pueden comprometer nuestra privacidad y patrimonio.
+            </p>
+
+            <p style="font-size:1.15rem; text-align:justify; margin-bottom:25px;">
+                Esta plataforma es una iniciativa de los estudiantes de la <b>Universidad Politécnica Territorial del Oeste de Sucre “Clodosbaldo Russián”</b>. 
+                Nuestro objetivo es brindarte las herramientas y conocimientos necesarios para navegar de forma consciente, detectar estafas a tiempo y 
+                proteger lo más valioso: tu identidad digital.
+            </p>
+
+            <img src="img/foto.webp"
+            style="
+            width:70%;
+            max-width:700px;
+            display:block;
+            margin:35px auto;
+            border-radius:20px;
+            box-shadow:0 8px 20px rgba(0,0,0,0.08);
+            ">
+
+            <!-- QUE ES -->
+
+            <h3 style="
+            font-size:2rem;
+            color:#1d3557;
+            margin-bottom:20px;
+            font-weight:700;
+            ">
+            ¿Qué es la seguridad digital?
+            </h3>
+
+            <p style="font-size:1.12rem; text-align:justify; margin-bottom:25px;">
+                La <b>seguridad digital</b>, también conocida como ciberseguridad, es el conjunto de medidas, prácticas, hábitos y tecnologías diseñadas para proteger 
+                sistemas, redes, programas y datos de ataques, daños o accesos no autorizados. Es un campo en constante evolución que abarca desde la protección 
+                de nuestros teléfonos personales hasta la salvaguarda de grandes infraestructuras nacionales.
+            </p>
+
+            <p style="font-size:1.12rem; text-align:justify; margin-bottom:25px;">
+               En esencia, actúa como un <b>escudo invisible</b> que resguarda nuestra información personal, financiera y profesional. Podríamos compararla con las medidas
+               de seguridad que tomamos en nuestra vida diaria: así como usamos llaves para la casa o cinturones de seguridad en el auto, en el mundo virtual 
+               también   necesitamos "candados" y precaución. Saber qué es la seguridad digital es esencial para proteger tu identidad y evitar que tus ahorros 
+               o conversaciones privadas caigan en manos equivocadas.            
+            </p>
+
+            <img src="img/foto1.jpg"
+            style="
+            width:70%;
+            max-width:700px;
+            display:block;
+            margin:35px auto;
+            border-radius:20px;
+            box-shadow:0 8px 20px rgba(0,0,0,0.08);
+            ">
+
+            <p style="font-size:1.12rem; text-align:justify; margin-bottom:25px; font-weight: bold;">
+            ¿Cómo funciona este escudo protector?
+            </p>
+ 
+             <p style="font-size: 1.12rem; text-align: justify; margin-bottom: 25px;">
+                La seguridad emplea diversas técnicas para cumplir con la tríada fundamental: 
+                <b>Confidencialidad</b> (que solo tú veas tus datos), 
+                <b>Integridad</b> (que nadie los cambie sin permiso) y 
+                <b>Disponibilidad</b> (que tus cuentas funcionen cuando las necesites).
+            </p>
+
+            <ul style="font-size: 1.12rem; padding-left: 25px; line-height: 1.5; margin-bottom: 25px;">
+               <li style="margin-bottom: 15px;">
+                   <b>Encriptación de datos</b>: Convierte la información en códigos que solo pueden ser descifrados con la clave correcta.
+               </li>
+               <li style="margin-bottom: 15px;">
+                   <b>Autenticación</b>: Verifica tu identidad mediante contraseñas, huellas dactilares o reconocimiento facial.
+               </li>
+               <li style="margin-bottom: 15px;">
+                   <b>Firewalls y Antivirus</b>: Barreras que filtran el tráfico sospechoso y eliminan programas dañinos.
+               </li>
+               <li style="margin-bottom: 15px;">
+                   <b>Actualizaciones</b>: "Parches" que tapan huecos de seguridad en tus aplicaciones y sistemas.
+               </li>
+            </ul>
+
+            <!-- HACKEO -->
+
+            <h3 style="
+            font-size:2rem;
+            color:#1d3557;
+            margin-bottom:20px;
+            font-weight:700;
+            ">
+            El Hackeo y la Ingeniería Social: El arte de engañar
+            </h3>
+
+            <p style="font-size:1.12rem; text-align:justify; margin-bottom:25px;">
+                El <b>hackeo</b> ocurre cuando alguien accede sin autorización a tus cuentas o dispositivos. Muchos creen que esto solo se logra con códigos complejos, 
+                pero la mayoría de los hackeos ocurren por errores comunes como contraseñas débiles o el uso de Wi-Fi público inseguro.
+            </p>
+
+            <p style="font-size:1.12rem; text-align:justify; margin-bottom:25px;">
+                Sin embargo, existe un peligro mayor: la <b>Ingeniería Social</b>. Este es el arte de manipular a las personas para que ellas mismas entreguen sus claves. 
+                Los delincuentes usan la psicología, el miedo o la urgencia (por ejemplo: "Su cuenta será bloqueada si no responde ahora") para engañarte.
+            </p>
+
+             <p style="font-size:1.12rem; text-align:justify; margin-bottom:25px; font-weight: bold;">
+             Tipos de ataques más comunes:
+            </p>
+
+            <ul style="font-size: 1.12rem; padding-left: 25px; line-height: 1.5; margin-bottom: 25px;">
+               <li style="margin-bottom: 15px;">
+                   <b>Phishing</b>: Mensajes falsos por correo o WhatsApp que fingen ser de un banco o del Gobierno (muy común en Venezuela con temas de 
+                   bonos o bloqueos de cuenta)..
+               </li>
+               <li style="margin-bottom: 15px;">
+                   <b>Deepfakes (IA)</b>: Videos o audios falsos creados con Inteligencia Artificial para imitar la voz de un familiar y pedir dinero por una 
+                   supuesta emergencia.
+               </li>
+               <li style="margin-bottom: 15px;">
+                   <b>Malware</b>: Programas como los Troyanos (que parecen apps inofensivas) o el Ransomware (que secuestra tus archivos 
+                   y pide un  rescate económico).               
+               </li>
+            </ul>
+
+            <img src="img/foto3.jpg"
+            style="
+            width:70%;
+            max-width:700px;
+            display:block;
+            margin:35px auto;
+            border-radius:20px;
+            box-shadow:0 8px 20px rgba(0,0,0,0.08);
+            ">
+
+            <!-- ESTRATEGIAS -->
+
+            <h3 style="
+            font-size:2rem;
+            color:#1d3557;
+            margin-bottom:20px;
+            font-weight:700;
+            ">
+            Estrategias de defensa
+            </h3>
+
+             <p style="font-size:1.12rem; text-align:justify; margin-bottom:25px; font-weight: bold;">
+             El poder de las contraseñas y el 2FA
+            </p>
+
+            <p style="font-size:1.12rem; text-align:justify; margin-bottom:25px;">
+                Una contraseña segura es tu primera línea de defensa. Debe tener más de 12 caracteres, mezclar mayúsculas, números y símbolos, y nunca ser igual a la 
+                de otras cuentas. Pero el paso más vital es la Autenticación en Dos Pasos (2FA). Esta herramienta añade una segunda capa de seguridad; aunque un hacker
+                adivine tu clave, no podrá entrar sin el código extra que llega exclusivamente a tu celular.
+            </p>
+
+            <p style="font-size:1.12rem; text-align:justify; margin-bottom:25px; font-weight: bold;">
+             La importancia de los Respaldos (Backups)
+            </p>
+
+            <p style="font-size:1.12rem; text-align:justify; margin-bottom:25px;">
+                La seguridad también es prevención ante accidentes. Realizar copias de seguridad periódicas de tus fotos y documentos importantes te protege contra 
+                fallos del equipo o ataques de virus que borran información. Si tienes un respaldo, el poder del atacante desaparece.
+            </p>
+
+            <p style="font-size:1.12rem; text-align:justify; margin-bottom:25px; font-weight: bold;">
+             Seguridad en el Hogar e Internet de las Cosas (IoT)
+            </p>
+
+            <p style="font-size:1.12rem; text-align:justify; margin-bottom:25px;">
+                Hoy nos conectamos a través de cámaras Wi-Fi, Smart TVs y otros equipos. Es crucial cambiar las contraseñas que traen estos aparatos de fábrica, ya 
+                que suelen ser muy fáciles de adivinar y podrían permitir que extraños vigilen tu hogar.
+            </p>
+
+            <img src="img/foto4.jpg"
+            style="
+            width:70%;
+            max-width:700px;
+            display:block;
+            margin:35px auto;
+            border-radius:20px;
+            box-shadow:0 8px 20px rgba(0,0,0,0.08);
+            ">
+
+            <!-- ESTAFA -->
+
+           <h3 style="
+           font-size:2rem;
+           color:#1d3557;
+           margin-bottom:20px;
+           font-weight:700;
+           ">
+           <b>¿Qué hacer si eres víctima de una estafa?</b>
+           </h3>
+ 
+            <p style="font-size:1.12rem; text-align:justify; margin-bottom:25px;">
+             Si sospechas que tu seguridad ha sido comprometida, actúa con rapidez:
+            </p>
+
+            <ul style="font-size: 1.12rem; padding-left: 25px; line-height: 1.5; margin-bottom: 25px;">
+               <li style="margin-bottom: 15px;">
+                   <b>Cambia tus contraseñas</b> inmediatamente desde un dispositivo que sepas que está limpio.
+               </li>
+               <li style="margin-bottom: 15px;">
+                   <b>Contacta a tu banco</b> para bloquear tarjetas o reportar movimientos extraños.
+               </li>
+               <li style="margin-bottom: 15px;">
+                   <b>Informa a tus contactos</b>: Alerta a tus familiares y amigos para que no caigan en engaños hechos a tu nombre.
+
+             <img src="img/foto5.webp"
+             style="
+             width:70%;
+             max-width:700px;
+             display:block;
+             margin:35px auto;
+             border-radius:20px;
+             box-shadow:0 8px 20px rgba(0,0,0,0.08);
+             ">
+
+               </li>
+               <li style="margin-bottom: 15px;">
+                   <b>Guarda evidencias</b>: Toma capturas de pantalla de los mensajes, enlaces y números sospechosos.
+               </li>
+               <li style="margin-bottom: 15px;">
+                   <b>Reporta y busca ayuda</b>: Acude a las autoridades o consulta con personas de confianza que tengan conocimientos técnicos.
+           </ul>
+
+           <div style="border-top: 2px solid #1d3557; width: 100%; margin: 20px 0;"></div>
+
+           <p style="font-size:1.12rem; text-align:justify; margin-bottom:25px;">
+           Cada acción que realizamos en internet deja un rastro conocido como <b>Huella Digital</b>. Ser conscientes de lo que compartimos en redes sociales y configurar 
+           nuestra privacidad no es solo un acto de cuidado personal, sino una responsabilidad ciudadana.              
+           </p>
+
+            <p style="font-size:1.12rem; text-align:justify; margin-bottom:25px;">
+            Implementar estas estrategias no solo evita pérdidas financieras, sino que nos brinda <b>paz mental</b>. La seguridad digital no es un producto que se 
+            compra una vez, es un proceso constante de aprendizaje que nos permite disfrutar de las infinitas oportunidades de la era digital con total tranquilidad.              
+            </p>
+
+           <img src="img/foto6.png"
+           style="
+           width:70%;
+           max-width:700px;
+           display:block;
+           margin:35px auto;
+           border-radius:20px;
+           box-shadow:0 8px 20px rgba(0,0,0,0.08);
+           ">
+
+            <div style="text-align: center; margin-top: 50px; padding: 20px; border-top: 1px solid #1d3557;">
+            <p style="font-size: 1.3rem; font-weight: 700; color: var(--azul-oscuro); font-style: italic;">
+            "La seguridad digital no es un destino, es un viaje constante; el conocimiento es nuestro único mapa."
+            </p>
+    </div>
+
+    </div>
+
+</section>
+
+<!-- COMUNIDAD -->
+
+<section id="historia" class="seccion-dinamica">
+
+<div class="container">
+
+<h2 class="section-title">Nuestra Comunidad: El Chispero</h2>
+
+<div class="history-box">
+
+<div class="history-text">
+
+<p>
+Fundada alrededor de 1977, nuestra comunidad nació del anhelo de familias venezolanas por un hogar propio en zonas cercanas a INIA y CAIP. Liderados por <b>Luisa Rodríguez, Amalia de la Cruz y Jesús Mudarra</b>, los primeros habitantes construyeron estructuras modestas que, con solidaridad, se transformaron en lo que hoy es 
+<b>"El Chispero"</b>.
+</p>
+
+<p>
+Ubicada en la parroquia Valentín Valiente del Estado Sucre, goza de una posición privilegiada frente al Mar Caribe.
+</p>
+
+<ul class="limits-list">
+
+<li><strong>Norte:</strong> Mar Caribe</li>
+<li><strong>Sur:</strong> Cerro Pan de Azúcar</li>
+<li><strong>Este:</strong> Comunidad El Pozo</li>
+<li><strong>Oeste:</strong> Comunidad Virgen del Valle</li>
+
+</ul>
+
+</div>
+
+<div class="map-container">
+
+<iframe
+src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1160.9287043663146!2d-64.14049939831945!3d10.471956459744812!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8c326f00003b172d%3A0x7f1fa200016df002!2sCancha%20el%20Chispero!5e1!3m2!1ses-419!2sus!4v1770335842793!5m2!1ses-419!2sus"
+width="100%"
+height="400"
+style="border:0;"
+allowfullscreen=""
+loading="lazy">
+</iframe>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FRAUDES -->
+<section id="fraudes" class="seccion-dinamica">
+    <div class="container">
+        <h2 class="section-title">Fraudes Más Comunes</h2>
+
+        <div class="fraud-grid">
+
+            <!-- 1. Suplantación -->
+            <div class="fraud-card">
+                <h4><i class="fab fa-whatsapp"></i> Suplantación de Identidad</h4>
+                <p>Delincuentes se hacen pasar por familiares o conocidos ("Hola, soy María") para solicitar dinero por emergencias o vender productos.</p>
+            </div>
+
+            <!-- 2. Phishing -->
+            <div class="fraud-card">
+                <h4><i class="fas fa-university"></i> Phishing Bancario</h4>
+                <p>Mensajes falsos de bancos venezolanos alertando sobre "bloqueos" para robar claves, tarjetas de coordenadas y datos de ingreso.</p>
+            </div>
+
+            <!-- 3. Pago Móvil Falso -->
+            <div class="fraud-card">
+                <h4><i class="fas fa-money-check-alt"></i> Falsos Pagos Móviles</h4>
+                <p>Uso de capturas de pantalla editadas o aplicaciones falsas para simular pagos a comerciantes y concretar estafas electrónicas.</p>
+            </div>
+
+            <!-- 4. QRishing -->
+            <div class="fraud-card">
+                <h4><i class="fas fa-qrcode"></i> QRishing</h4>
+                <p>Códigos QR colocados en lugares públicos o enviados por redes que redirigen a páginas falsas para capturar datos privados.</p>
+            </div>
+
+            <!-- 5. Robo de WhatsApp -->
+            <div class="fraud-card">
+                <h4><i class="fab fa-whatsapp-square"></i> Robo de WhatsApp</h4>
+                <p>Engañan a la víctima para que entregue el código de verificación SMS y así tomar control de la cuenta y estafar a sus contactos.</p>
+            </div>
+
+            <!-- 6. Marketplace -->
+            <div class="fraud-card">
+                <h4><i class="fas fa-store"></i> Marketplace de Riesgo</h4>
+                <p>Ofertas irreales de vehículos, motos o divisas. Suelen citar a las víctimas en lugares peligrosos para cometer robos físicos o estafas.</p>
+            </div>
+
+            <!-- 7. Estafas P2P -->
+            <div class="fraud-card">
+                <h4><i class="fas fa-chart-line"></i> Estafas P2P (Binance/Zelle)</h4>
+                <p>Triangulación de fondos donde el estafador usa una cuenta robada para pagar, causando que la cuenta del vendedor sea bloqueada.</p>
+            </div>
+
+            <!-- 8. Bonos Falsos -->
+            <div class="fraud-card">
+                <h4><i class="fas fa-gift"></i> Bonos y Ayudas Falsas</h4>
+                <p>Enlaces que prometen bonos del Sistema Patria o premios de empresas reconocidas para infectar el teléfono con virus o robar datos.</p>
+            </div>
+
+            <!-- 9. Empleos Falsos (NUEVO) -->
+            <div class="fraud-card">
+                <h4><i class="fas fa-briefcase"></i> Ofertas de Empleo Falsas</h4>
+                <p>Promesas de trabajo remoto con sueldos altos en dólares a cambio de instalar apps sospechosas o hacer un "pago inicial" por materiales.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section id="testimonios" class="seccion-dinamica">
+    <div class="container">
+        <h2 class="section-title">Historias de la Comunidad</h2>
+
+        <div class="testimonios-grid">
+
+            <!-- Testimonio 1: Estafa -->
+             <div class="test-card">
+                    <i class="fas fa-quote-right quote-icon"></i>
+                    <img src="img/foto7.jpeg">
+                    <p>“Hice un pedido por internet y todo parecía normal, pero al momento de pagar el producto, el vendedor desapareció. Nunca recibí respuesta ni el producto.”</p>
+                    <br><b> América de la Rosa. 66 años – Fraude en compras en línea</b>
+                </div>
+
+            <!-- Testimonio 2: Pago Móvil -->
+            <div class="test-card">
+                <i class="fas fa-quote-right quote-icon"></i>
+                <img src="img/foto8.jpeg">
+                <p>“Un cliente me mostró un capture de un Pago Móvil por una mercancía. Parecía real, pero el dinero nunca cayó en mi cuenta. Habían editado la foto.”</p>
+                <br>
+                <b>Luis Fernández. 81 años – Falso Pago Móvil</b>
+            </div>
+
+            <!-- Testimonio 3: Marketplace (Riesgo físico) -->
+            <div class="test-card">
+                <i class="fas fa-quote-right quote-icon"></i>
+                <img src="img/foto9.jpeg">
+                <p>“Vi un teléfono en oferta por Facebook y me citaron en un sitio solo. Al llegar, me di cuenta de que era una trampa para robarme. Por suerte logré irme.”</p>
+                <br>
+                <b> Julio Rojas. 42 años– Fraude en Marketplace</b>
+            </div>
+
+            <!-- Testimonio 4: Phishing de Bonos -->
+            <div class="test-card">
+                <i class="fas fa-quote-right quote-icon"></i>
+                <img src="img/1000265244.jpg">
+                <p>“Recibí un enlace por WhatsApp que decía 'Bono de la Mujer'. Lo abrí, puse mis datos y perdí el acceso a mi Patria ese mismo día.”</p>
+                <br>
+                <b>Carmen H. 78 años – Phishing de Ayudas</b>
+            </div>
+
+            <!-- Testimonio 5: Llamada del "Banco" -->
+            <div class="test-card">
+                <i class="fas fa-quote-right quote-icon"></i>
+                <img src="img/foto10.jpeg">
+                <p>“Me llamaron diciendo que mi clave del banco había caducado. El señor sonaba muy profesional, pero cuando me pidió las coordenadas, supe que era una estafa.”</p>
+                <br>
+                <b>Audelina Palma. 64 años – Vishing Bancario</b>
+            </div>
+
+            <!-- Testimonio 6: Robo de cuenta WhatsApp -->
+            <div class="test-card">
+                <i class="fas fa-quote-right quote-icon"></i>
+                <img src="img/foto11.jpeg">
+                <p>“Me enviaron un código por SMS diciendo que era para una vacuna del covid. Se los di y a los dos minutos perdí mi WhatsApp. Empezaron a pedirle dinero a mis hijos.”</p>
+                <br>
+                <b>Isaura Berroteran. 81 años – Robo de WhatsApp</b>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer id="contacto">
+
+<img src="img/logo-uptos.gif" class="footer-logo-difuminado">
+
+<div class="container">
+
+<div class="footer-grid">
+
+<div>
+
+<h3>Equipo Académico</h3>
+
+<ul class="team-list">
+
+<li>Valeria Llorens</li>
+<li>Raquel Moreno</li>
+<li>Juan Lobatón</li>
+
+</ul>
+
+<p style="margin-top:20px;">
+Universidad Politécnica Territorial del Oeste de Sucre
+“Clodosbaldo Russián”
+</p>
+
+<p>
+Trayecto 1 25-26
+</p>
+
+</div>
+
+<div style="text-align:right;">
+
+<h3>Atención Directa</h3>
+
+<p>
+¿Necesitas orientación sobre seguridad digital?
+</p>
+
+<a href="https://wa.me/584228534442?text=Hola,%20necesito%20asesoría%20sobre%20seguridad%20digital"
+class="btn-ws">
+
+<i class="fab fa-whatsapp"></i>
+
+WhatsApp Soporte
+
+</a>
+
+</div>
+
+</div>
+
+<hr style="margin-top:40px; opacity:.2;">
+
+<p style="text-align:center; margin-top:20px;">
+© 2025 Prevención Fraudes Chispero.
+</p>
+
+</div>
+
+</footer>
+
+<script>
+
+/* CARRUSEL */
+
+let currentSlide = 0;
+
+const slides = document.querySelectorAll('.slide');
+
+setInterval(() => {
+
+slides[currentSlide].classList.remove('active');
+
+currentSlide = (currentSlide + 1) % slides.length;
+
+slides[currentSlide].classList.add('active');
+
+},5000);
+
+/* MENU */
+
+function toggleMenu(){
+
+document.getElementById('navLinks').classList.toggle('active');
+
+}
+
+/* MOSTRAR SECCIONES */
+
+function mostrarSeccion(id){
+
+const secciones = document.querySelectorAll('.seccion-dinamica');
+
+secciones.forEach(sec => {
+sec.style.display = 'none';
+});
+
+document.getElementById(id).style.display = 'block';
+
+window.scrollTo({
+top:0,
+behavior:'smooth'
+});
+
+document.getElementById('navLinks').classList.remove('active');
+
+}
+
+/* INICIO */
+
+window.onload = function(){
+
+mostrarSeccion('inicio_contenido');
+
+}
+
+</script>
+
+</body>
+</html>
